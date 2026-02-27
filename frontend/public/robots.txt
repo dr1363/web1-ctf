@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+
+# Global Secure Trust — Transparency Policy
+# Public signing certificate available at: /api/v1/certs
+# API documentation: /api/v1/docs

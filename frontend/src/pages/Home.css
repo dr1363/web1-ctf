@@ -1,0 +1,587 @@
+/* ── Home Page — Space Theme ─────────────────────────────────────── */
+
+.home {
+    position: relative;
+    overflow: hidden;
+    background: #030712;
+}
+
+/* ── Starfield ────────────────────────────────────────────────── */
+.space-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: #ffffff;
+    animation: twinkle ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.1;
+        transform: scale(0.7);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* ── Nebula Glows ─────────────────────────────────────────────── */
+.nebula {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.nebula-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(34, 197, 94, 0.08) 0%, transparent 70%);
+    top: -15%;
+    right: -10%;
+}
+
+.nebula-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, transparent 70%);
+    bottom: 10%;
+    left: -10%;
+}
+
+.nebula-3 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.05) 0%, transparent 70%);
+    top: 40%;
+    right: 20%;
+}
+
+/* ── Hero Section ──────────────────────────────────────────────── */
+.hero {
+    padding-top: 8rem;
+    padding-bottom: 6rem;
+    position: relative;
+    z-index: 2;
+}
+
+.hero .container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.hero-content {
+    z-index: 2;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--green-400);
+    margin-bottom: 2rem;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(10px);
+}
+
+.hero-title {
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+.hero-accent {
+    color: transparent;
+    background: linear-gradient(135deg, #22c55e 0%, #3b82f6 50%, #a855f7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    position: relative;
+    display: inline-block;
+}
+
+.hero-accent::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: linear-gradient(90deg, rgba(34, 197, 94, 0.15), rgba(59, 130, 246, 0.15), rgba(168, 85, 247, 0.15));
+    z-index: -1;
+    border-radius: 4px;
+}
+
+.hero-desc {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero-trust svg {
+    color: var(--green-500);
+}
+
+/* ── Hero Visual — Orbital Vault ──────────────────────────────── */
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.vault-preview {
+    position: relative;
+    width: 380px;
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Orbit rings */
+.vault-orbit {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.orbit-1 {
+    width: 100%;
+    height: 100%;
+    border-color: rgba(34, 197, 94, 0.08);
+    animation: orbitPulse 6s ease-in-out infinite;
+}
+
+.orbit-2 {
+    width: 72%;
+    height: 72%;
+    border-color: rgba(59, 130, 246, 0.12);
+    animation: orbitPulse 5s ease-in-out infinite 1s;
+}
+
+.orbit-3 {
+    width: 44%;
+    height: 44%;
+    border-color: rgba(168, 85, 247, 0.18);
+    animation: orbitPulse 4s ease-in-out infinite 2s;
+}
+
+@keyframes orbitPulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.03);
+    }
+}
+
+/* Central planet/lock */
+.vault-planet {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #1a3a2a 0%, #0a1a15 70%);
+    border: 2px solid rgba(34, 197, 94, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green-400);
+    box-shadow:
+        0 0 40px rgba(34, 197, 94, 0.15),
+        0 0 80px rgba(34, 197, 94, 0.05),
+        inset 0 0 30px rgba(34, 197, 94, 0.08);
+    z-index: 3;
+    animation: planetFloat 6s ease-in-out infinite;
+}
+
+@keyframes planetFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Orbiting dots */
+.orbit-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+}
+
+.dot-1 {
+    background: #22c55e;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+    animation: orbitDot1 8s linear infinite;
+}
+
+.dot-2 {
+    background: #3b82f6;
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.8);
+    animation: orbitDot2 6s linear infinite;
+    width: 5px;
+    height: 5px;
+}
+
+.dot-3 {
+    background: #a855f7;
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.8);
+    animation: orbitDot3 10s linear infinite;
+    width: 4px;
+    height: 4px;
+}
+
+@keyframes orbitDot1 {
+    0% {
+        transform: rotate(0deg) translateX(190px) rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg) translateX(190px) rotate(-360deg);
+    }
+}
+
+@keyframes orbitDot2 {
+    0% {
+        transform: rotate(120deg) translateX(137px) rotate(-120deg);
+    }
+
+    100% {
+        transform: rotate(480deg) translateX(137px) rotate(-480deg);
+    }
+}
+
+@keyframes orbitDot3 {
+    0% {
+        transform: rotate(240deg) translateX(84px) rotate(-240deg);
+    }
+
+    100% {
+        transform: rotate(600deg) translateX(84px) rotate(-600deg);
+    }
+}
+
+.vault-status {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 15, 20, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(34, 197, 94, 0.15);
+    padding: 0.6rem 1.2rem;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+    z-index: 5;
+}
+
+/* ── Stats Section ────────────────────────────────────────────── */
+.stats-section {
+    padding: 2rem 0;
+    background: rgba(255, 255, 255, 0.015);
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    position: relative;
+    z-index: 2;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 1.5rem;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    background: linear-gradient(135deg, #e2e8f0 30%, var(--green-400));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ── Features Grid ─────────────────────────────────────────────── */
+.features-section {
+    position: relative;
+    z-index: 2;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 4rem;
+}
+
+.section-header h2 {
+    margin-bottom: 1rem;
+}
+
+.section-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: blur(8px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--green-400), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.feature-card:hover {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-color: rgba(34, 197, 94, 0.2) !important;
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35), 0 0 30px rgba(34, 197, 94, 0.05);
+}
+
+.feature-card:hover::before {
+    opacity: 1;
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(59, 130, 246, 0.08));
+    color: var(--green-400);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.15);
+}
+
+.feature-card h3 {
+    margin-bottom: 0.5rem;
+}
+
+.feature-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ── CTA Banner ────────────────────────────────────────────────── */
+.cta-banner {
+    margin-top: 4rem;
+    position: relative;
+    z-index: 2;
+}
+
+.cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4rem;
+    gap: 4rem;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: blur(12px);
+}
+
+.cta-inner h2 {
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+}
+
+.cta-inner p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.cta-actions {
+    display: flex;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .hero .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-trust {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        order: -1;
+    }
+
+    .cta-inner {
+        flex-direction: column;
+        text-align: center;
+        padding: 3rem 2rem;
+        gap: 2rem;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vault-preview {
+        width: 300px;
+        height: 300px;
+    }
+
+    @keyframes orbitDot1 {
+        0% {
+            transform: rotate(0deg) translateX(150px) rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg) translateX(150px) rotate(-360deg);
+        }
+    }
+
+    @keyframes orbitDot2 {
+        0% {
+            transform: rotate(120deg) translateX(108px) rotate(-120deg);
+        }
+
+        100% {
+            transform: rotate(480deg) translateX(108px) rotate(-480deg);
+        }
+    }
+
+    @keyframes orbitDot3 {
+        0% {
+            transform: rotate(240deg) translateX(66px) rotate(-240deg);
+        }
+
+        100% {
+            transform: rotate(600deg) translateX(66px) rotate(-600deg);
+        }
+    }
+}

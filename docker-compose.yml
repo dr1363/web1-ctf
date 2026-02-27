@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      - PORT=3001
+      - FLAG=HackCTF{RS256_to_HS256_alg_confusion_pwned_GST_2025}
+      - NODE_ENV=production
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend/vault.db:/app/vault.db
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
